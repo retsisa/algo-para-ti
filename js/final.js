@@ -80,6 +80,7 @@
 
     btn.addEventListener('click', onYes);
     replay.addEventListener('click', () => App.Scenes.go('intro'));
+    document.getElementById('btnGame').addEventListener('click', () => App.Scenes.go('game'));
     scene.addEventListener('click', (e) => {
       if (e.target.closest('button')) return;
       seq.skip();

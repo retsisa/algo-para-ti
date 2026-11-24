@@ -87,6 +87,36 @@ window.CONTENT = {
     text: "Y quería que lo supieras de una manera especial. No sé qué nos espera, pero me encantaría tener la oportunidad de descubrirlo contigo.",
     button: "Tenía muchas ganas de decirte esto ❤️",
     after: "Gracias por leerlo hasta el final.\nNo hay prisa ni presión: solo quería que lo supieras. 🤍",
+    replay: "Volver a empezar",
+    next: "Una última pregunta... 💌"
+  },
+
+  /* 7 · Mini juego: "¿Quieres ser mi novia?"
+     El botón «No» se escapa unas cuantas veces (de broma) y luego se queda
+     quieto: ella siempre puede elegir de verdad. */
+  game: {
+    eyebrow: "Una última cosita",
+    title: "¿Quieres ser mi novia?",
+    sub: "Elige con calma 🤍",
+    yes: "Sí 💖",
+    no: "No",
+    maxDodges: 5,
+    noPhrases: [
+      "¿Segura? 🥺",
+      "Piénsalo bien...",
+      "Mira que me pongo triste",
+      "Casi, casi lo aprietas 😅",
+      "Última oportunidad..."
+    ],
+    settledNo: "No, gracias",
+    settledMsg: "Ya, ya, te dejo elegir de verdad. Sea cual sea tu respuesta, está bien 🤍",
+    counter: "Veces que el «No» se escapó",
+    yesTitle: "¡Dijiste que sí! 🎉",
+    yesText: "No tienes idea de lo feliz que me haces.\nGracias por darme esta oportunidad, voy a cuidarla muchísimo. 💖",
+    yesSign: "Tu nombre",
+    noTitle: "Gracias por ser sincera 🤍",
+    noText: "Te agradezco muchísimo que me lo digas con honestidad.\nMe alegra haberte dicho lo que sentía, y ojalá sigamos siendo amigos.",
+    retry: "Volver a la pregunta",
     replay: "Volver a empezar"
   },
 
