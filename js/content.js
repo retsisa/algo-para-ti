@@ -17,7 +17,7 @@ window.CONTENT = {
 
   /* 1 · Bienvenida */
   intro: {
-    eyebrow: "Algo que queria hacer, Para ti J",
+    eyebrow: "Algo que queria hacer, Para ti Cruzita",
     title: "Tengo algo que contarte...",
     button: "Descubrir"
   },
@@ -84,11 +84,11 @@ window.CONTENT = {
   /* 6 · El momento final */
   final: {
     pre: "Hay algo que llevo un tiempo queriendo decirte...",
-    big: "Me gustas.",
+    big: "Me gustas, Te amo.",
     text: "Y quería que lo supieras de una manera especial. No sé qué nos espera, pero me encantaría tener la oportunidad de descubrirlo contigo.",
     button: "Tenía muchas ganas de decirte esto ❤️",
-    after: "Gracias por leerlo hasta el final.\nNo hay prisa ni presión: solo quería que lo supieras. 🤍",
-    replay: "Volver a empezar",
+    after: "Perdón si tarde en hacerlo jeje me lo paso tan bien contigo a tu lado. 🤍",
+    //replay: "Volver a empezar",
     next: "Una última pregunta... 💌"
   },
 
@@ -112,8 +112,8 @@ window.CONTENT = {
     /* Textos del botón «No»: cambia a uno distinto en cada intento */
     noLabels: [
       "No", "¿No?", "Nop", "Neee", "Nel", "Mejor no", "No 🙈", "…no",
-      "Quizá no", "¡Aquí no!", "Atrápame", "Uy, no", "Nunca", "Jamás",
-      "Ni lo sueñes", "Casi 😏", "¿Seguro?", "Nope", "Naaah", "No 😅",
+      "Quizá no", "¡Aquí no!", "Atrápame", "Uy, no", "Nunca",
+      "Ni lo sueñes", "Casi", "¿Seguro?", "Nope", "Naaah", "No 😅",
       "No... ¿o sí?", "Error 404", "Sigue intentando"
     ],
 
@@ -126,11 +126,11 @@ window.CONTENT = {
       "Ese botón tiene piernas, ¿no?",
       "Mi corazón hace crack 💔",
       "Uy, qué rápido se fue",
-      "El «No» está en huelga 🪧",
+      "El «No» está en bloqueo 🪧",
       "Dicen que el «No» es tímido",
-      "Creo que el «Sí» te está mirando 👀",
-      "El «No» se fue a tomar un café ☕",
-      "Pssst... el botón dorado te espera ✨",
+      "Creo que el «Sí» te está mirando",
+      "El «No» se fue con san pedro",
+      "Psss... el botón dorado te espera ✨",
       "Eres muy persistente 😄",
       "Ese botón no quiere conocerte",
       "Cada «No» me hace sonreír igual 🤭",
@@ -152,15 +152,15 @@ window.CONTENT = {
     yesMaxScale: 2,
 
     /* Salida discreta y amable: aparece tras `after` intentos. Pon enabled:false para quitarla. */
-    softExit: {
+    /*softExit: {
       enabled: true,
       after: 10,
       label: "Necesito pensarlo 🤍"
-    },
+    },*/
 
-    yesTitle: "¡Dijiste que sí! 🎉",
+    yesTitle: "¡Dijiste que sí!",
     yesText: "No tienes idea de lo feliz que me haces.\nGracias por darme esta oportunidad, voy a cuidarla muchísimo. 💖",
-    yesTries: "El «No» se te escapó {n} veces... y aun así encontraste el «Sí» 😏💖",
+    yesTries: "El «No» se te escapó {n} veces... y aun así encontraste el «Sí» 💖",
     yesFirst: "Y lo dijiste sin dudarlo ni un segundo 🥹",
     yesSign: "Tu nombre",
 
