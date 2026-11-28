@@ -92,30 +92,80 @@ window.CONTENT = {
   },
 
   /* 7 · Mini juego: "¿Quieres ser mi novia?"
-     El botón «No» se escapa unas cuantas veces (de broma) y luego se queda
-     quieto: ella siempre puede elegir de verdad. */
+     El «No» NO tiene límite: se escapa, cambia de texto y se encoge cada vez.
+     El «Sí» crece (hasta donde cabe en pantalla) y también cambia. */
   game: {
     eyebrow: "Una última cosita",
     title: "¿Quieres ser mi novia?",
     sub: "Elige con calma 🤍",
     yes: "Sí 💖",
     no: "No",
-    maxDodges: 5,
+
+    /* El «Sí» cambia de texto al llegar a estos intentos */
+    yesLabels: [
+      { from: 6,  text: "¡Sí! 💖" },
+      { from: 14, text: "¡SÍ! 💖💖" },
+      { from: 24, text: "¡SÍ, SÍ, SÍ! 💖💖💖" }
+    ],
+
+    /* Textos del botón «No»: cambia a uno distinto en cada intento */
+    noLabels: [
+      "No", "¿No?", "Nop", "Neee", "Nel", "Mejor no", "No 🙈", "…no",
+      "Quizá no", "¡Aquí no!", "Atrápame", "Uy, no", "Nunca", "Jamás",
+      "Ni lo sueñes", "Casi 😏", "¿Seguro?", "Nope", "Naaah", "No 😅",
+      "No... ¿o sí?", "Error 404", "Sigue intentando"
+    ],
+
+    /* Frases debajo: las primeras salen en orden, luego al azar */
     noPhrases: [
       "¿Segura? 🥺",
       "Piénsalo bien...",
       "Mira que me pongo triste",
       "Casi, casi lo aprietas 😅",
-      "Última oportunidad..."
+      "Ese botón tiene piernas, ¿no?",
+      "Mi corazón hace crack 💔",
+      "Uy, qué rápido se fue",
+      "El «No» está en huelga 🪧",
+      "Dicen que el «No» es tímido",
+      "Creo que el «Sí» te está mirando 👀",
+      "El «No» se fue a tomar un café ☕",
+      "Pssst... el botón dorado te espera ✨",
+      "Eres muy persistente 😄",
+      "Ese botón no quiere conocerte",
+      "Cada «No» me hace sonreír igual 🤭",
+      "¿Y si le das una oportunidad al «Sí»?",
+      "El «No» ya pidió vacaciones 🏖️"
     ],
-    settledNo: "No, gracias",
-    settledMsg: "Ya, ya, te dejo elegir de verdad. Sea cual sea tu respuesta, está bien 🤍",
-    counter: "Veces que el «No» se escapó",
+
+    /* Logros por número de intentos (se muestran en lugar de la frase) */
+    milestones: {
+      5:   "¡Cinco intentos! Qué determinación 😏",
+      10:  "¡Diez! El «No» ya está cansado 😅",
+      20:  "¡Veinte! Ya casi somos pareja de baile 💃",
+      30:  "Treinta... ¿en serio? 😂",
+      50:  "Cincuenta. Eres imparable 🏆",
+      100: "¡Cien! Récord mundial, oficialmente 🥇"
+    },
+
+    counter: "Intentos de pulsar el «No»",
+    yesMaxScale: 2,
+
+    /* Salida discreta y amable: aparece tras `after` intentos. Pon enabled:false para quitarla. */
+    softExit: {
+      enabled: true,
+      after: 10,
+      label: "Necesito pensarlo 🤍"
+    },
+
     yesTitle: "¡Dijiste que sí! 🎉",
     yesText: "No tienes idea de lo feliz que me haces.\nGracias por darme esta oportunidad, voy a cuidarla muchísimo. 💖",
+    yesTries: "El «No» se te escapó {n} veces... y aun así encontraste el «Sí» 😏💖",
+    yesFirst: "Y lo dijiste sin dudarlo ni un segundo 🥹",
     yesSign: "Tu nombre",
-    noTitle: "Gracias por ser sincera 🤍",
-    noText: "Te agradezco muchísimo que me lo digas con honestidad.\nMe alegra haberte dicho lo que sentía, y ojalá sigamos siendo amigos.",
+
+    thinkTitle: "Tómate tu tiempo 🤍",
+    thinkText: "Gracias por llegar hasta aquí y por jugar conmigo.\nNo hay ninguna prisa: cuando quieras, me cuentas.",
+
     retry: "Volver a la pregunta",
     replay: "Volver a empezar"
   },
