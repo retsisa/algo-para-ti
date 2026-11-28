@@ -71,7 +71,7 @@ window.CONTENT = {
 
   /* 5 · Canción */
   music: {
-    title: "Una canción para ti",
+    title: "Dedicada para ti",
     subtitle: "Dale play cuando quieras",
     track: "Nombre de la canción",
     artist: "Artista",
