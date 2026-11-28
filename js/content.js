@@ -49,7 +49,7 @@ window.CONTENT = {
       "No te escribo esto para que cambie nada entre nosotros, ni para ponerte en ningún compromiso. Solo quería que supieras lo importante que eres para mí, y que sí vale la pena ser sincero.",
       "Gracias por existir y por estar, aunque no lo sepas."
     ],
-    signature: "Con todo mi cariño,\nCarlos",
+    signature: "Con todo mi cariño,\nCracklitos",
     //skip: "Mostrar completa",
     button: "Continuar"
   },
@@ -73,9 +73,9 @@ window.CONTENT = {
   music: {
     title: "Dedicada para ti",
     subtitle: "Dale play cuando quieras",
-    track: "Nombre de la canción",
-    artist: "Artista",
-    src: "",
+    track: "Te amo y más",
+    artist: "Diego Luna",
+    src: "assets/music/te_amo.mp3",
     placeholder: "Aquí sonará una canción muy especial",
     error: "No se pudo reproducir la canción",
     button: "Continuar"
