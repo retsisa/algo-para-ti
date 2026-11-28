@@ -12,33 +12,34 @@
 window.CONTENT = {
 
   meta: {
-    title: "Un pequeño secreto para ti ❤️"
+    title: "Para ti ❤️"
   },
 
   /* 1 · Bienvenida */
   intro: {
-    eyebrow: "Un pequeño secreto",
-    title: "Hola, tengo algo que contarte...",
+    eyebrow: "Algo que queria hacer, Para ti J",
+    title: "Tengo algo que contarte...",
     button: "Descubrir"
   },
 
   /* 2 · Una pequeña historia */
   story: {
-    lead: "No sé exactamente en qué momento pasó, pero poco a poco comenzaste a convertirte en alguien muy especial para mí.",
+    lead: "Desde que te conoci no vi a nadie igual a ti, poco a poco comenzaste a convertirte en alguien muy especial para mí.",
     lines: [
-      "Al principio fue algo pequeño: una sonrisa, una conversación cualquiera.",
-      "Luego empecé a esperar tus mensajes más de lo que me animo a admitir.",
+      "Al principio fue algo pequeño: una sonrisa, una conversación divertida, jugar por que me divertia de verdad contigo.",
+      "Luego empecé a esperar tus mensajes más de lo que llego a admitir.",
       "Descubrí que tu risa mejora hasta mis peores días.",
+      "Tu mirada que me da la seguridad de decirte lo que siento por ti",
       "Y sin darme cuenta, pensar en ti se volvió mi costumbre favorita.",
-      "Por eso quise escribirte algo... despacio, y con cariño."
+      "Por eso quise escribirte algo con cariño."
     ],
-    tapHint: "Toca la pantalla para avanzar más rápido",
+    //tapHint: "Toca la pantalla para avanzar más rápido",
     button: "Seguir"
   },
 
   /* 3 · El sobre y la carta */
   letter: {
-    title: "Te escribí una carta",
+    title: "Una pequeña historia",
     hint: "Toca el sobre para abrirlo",
     envelopeLabel: "Abrir el sobre",
     greeting: "Para ti,",
@@ -48,8 +49,8 @@ window.CONTENT = {
       "No te escribo esto para que cambie nada entre nosotros, ni para ponerte en ningún compromiso. Solo quería que supieras lo importante que eres para mí, y que sí vale la pena ser sincero.",
       "Gracias por existir y por estar, aunque no lo sepas."
     ],
-    signature: "Con todo mi cariño,\nTu nombre",
-    skip: "Mostrar completa",
+    signature: "Con todo mi cariño,\nCarlos",
+    //skip: "Mostrar completa",
     button: "Continuar"
   },
 
