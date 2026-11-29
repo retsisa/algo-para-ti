@@ -162,7 +162,7 @@ window.CONTENT = {
     yesText: "No tienes idea de lo feliz que me haces.\nGracias por darme esta oportunidad, voy a cuidarla muchísimo. 💖",
     yesTries: "El «No» se te escapó {n} veces... y aun así encontraste el «Sí» 💖",
     yesFirst: "Y lo dijiste sin dudarlo ni un segundo 🥹",
-    yesSign: "Tu nombre",
+    yesSign: "Cracklitos",
 
     thinkTitle: "Tómate tu tiempo 🤍",
     thinkText: "Gracias por llegar hasta aquí y por jugar conmigo.\nNo hay ninguna prisa: cuando quieras, me cuentas.",
