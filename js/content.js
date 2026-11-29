@@ -44,10 +44,17 @@ window.CONTENT = {
     envelopeLabel: "Abrir el sobre",
     greeting: "Para ti,",
     paragraphs: [
-      "No sé si hay un momento perfecto para decir ciertas cosas, así que decidí escribirlas con calma, tal como las siento.",
-      "Me encanta cómo eres: tu forma de reír, de escuchar, de hacer que lo cotidiano se sienta distinto. Contigo hasta los días normales tienen algo de especial.",
-      "No te escribo esto para que cambie nada entre nosotros, ni para ponerte en ningún compromiso. Solo quería que supieras lo importante que eres para mí, y que sí vale la pena ser sincero.",
-      "Gracias por existir y por estar, aunque no lo sepas."
+      /*"Habia una vez un chico que vivia en su mundo felizmente durante años, sin embargo observava un lugar llamado tierra pero lo ignoraba por completo.",
+      "pero... este se sentia solo, dias tras dias comenzo a interesarse por este nuevo mundo y quiso disfrutar lo que habia en ese mundo y explorarla.",
+      "un dia le dio la oportunidad de conocerla y vivir algo lindo en este mundo dejando lo suyo sabiendo que no podria volver.",
+      "sin embargo termino descepcionado de lo que vivio ahi termino arrepintiendose, solo quiso abandonar la tierra y nunca volver.",
+      "tuvo que adaptarse, hasta que conocio a la chica mas linda de este mundo por el cual sintio que todo lo que paso valio la pena para conocerla y hasta ahora es feliz."*/
+      "Había una vez un chico que vivía feliz en su propio mundo, hasta que un día comenzó a observar uno nuevo llamado Tierra. Al principio no le prestaba atención, pero la soledad despertó en él la curiosidad de conocerlo.",
+      "Un día decidió dejar atrás todo lo que conocía para descubrir aquel mundo, aun sabiendo que no podría regresar... decidio correr el riesgo.",
+      "Sin embargo, las cosas no fueron como imaginaba. Se llevó decepciones, se arrepintió de su decisión y llegó a desear no haber conocido jamás este mundo.",
+      "Con el tiempo, tuvo que aprender a vivir allí, hasta que conoció a una chica maravillosa. Entonces comprendió que, a pesar de todo lo que había sufrido, cada paso había valido la pena si el destino era encontrarla.",
+      "Y desde entonces, aquel mundo que alguna vez quiso abandonar se volvio un lugar hermoso por que para él esa chica brilla como nadie lo hace, le dio color a este mundo que lo veia gris y oscuro.",
+      "Gracias por aparecer en mi vida y entrar en mi corazón Mi cruzita ♥"
     ],
     signature: "Con todo mi cariño,\nCracklitos",
     skip: "Mostrar completa",
