@@ -29,7 +29,7 @@
     scroll.scrollTop = 0;
     btnNext.hidden = true;
     btnNext.classList.remove('is-in');
-    btnSkip.hidden = false;
+    btnSkip.hidden = true;
   }
 
   function buildBlocks() {
