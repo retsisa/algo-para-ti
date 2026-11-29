@@ -133,7 +133,6 @@ window.CONTENT = {
       "Psss... el botón dorado te espera ✨",
       "Eres muy persistente 😄",
       "Ese botón no quiere conocerte",
-      "Cada «No» me hace sonreír igual 🤭",
       "¿Y si le das una oportunidad al «Sí»?",
       "El «No» ya pidió vacaciones 🏖️"
     ],
