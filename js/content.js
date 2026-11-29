@@ -84,7 +84,7 @@ window.CONTENT = {
   /* 6 · El momento final */
   final: {
     pre: "Hay algo que llevo un tiempo queriendo decirte...",
-    big: "Me gustas, Te amo.",
+    big: "Me gustas, Te amo Cruzita.",
     text: "Y quería que lo supieras de una manera especial. No sé qué nos espera, pero me encantaría tener la oportunidad de descubrirlo contigo.",
     button: "Tenía muchas ganas de decirte esto ❤️",
     after: "Perdón si tarde en hacerlo jeje me lo paso tan bien contigo a tu lado. 🤍",
