@@ -488,7 +488,3 @@ input[type="range"]::-moz-range-thumb {
     scroll-behavior: auto !important;
   }
 }
-
-#scene-gallery {
-  display: none !important;
-}
