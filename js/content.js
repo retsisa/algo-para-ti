@@ -50,7 +50,7 @@ window.CONTENT = {
       "Gracias por existir y por estar, aunque no lo sepas."
     ],
     signature: "Con todo mi cariño,\nCracklitos",
-    //skip: "Mostrar completa",
+    skip: "Mostrar completa",
     button: "Continuar"
   },
 
