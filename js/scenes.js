@@ -5,7 +5,7 @@
   'use strict';
 
   const App = window.App;
-  const order = ['intro', 'story', 'letter', 'gallery', 'music', 'final', 'game'];
+  const order = ['intro', 'story', 'letter', 'music', 'final', 'game'];
   const moods = { intro: 'rose', story: 'rose', letter: 'dusk', gallery: 'dusk', music: 'dusk', final: 'night', game: 'dusk' };
   const Scenes = (App.Scenes = {});
   const els = {};
