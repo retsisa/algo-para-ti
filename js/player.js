@@ -8,7 +8,7 @@
   const C = window.CONTENT.music;
   const timers = App.createTimers();
 
-  let audio, player, btn, seek, tCur, tDur, note, mini;
+  let audio, player, btn, seek, tCur, tDur, note, mini, dl;
   let started = false;
   let fadeId = null;
 
@@ -76,6 +76,7 @@
     tDur = document.getElementById('tDur');
     note = document.getElementById('musicNote');
     mini = document.getElementById('mini');
+    dl = document.getElementById('btnDownload');
 
     document.getElementById('btnMusicNext').addEventListener('click', () => App.Scenes.next());
     App.Scenes.on('music', enter, () => timers.clear());
@@ -91,6 +92,13 @@
 
     audio.preload = 'metadata';
     audio.src = C.src;
+    const d = C.download;
+    if (d && d.enabled) {
+      dl.href = C.src;
+      dl.setAttribute('download', d.filename || '');
+      dl.querySelector('span').textContent = d.label || 'Descargar';
+      dl.hidden = false;
+    }
 
     btn.addEventListener('click', toggle);
     mini.addEventListener('click', toggle);
