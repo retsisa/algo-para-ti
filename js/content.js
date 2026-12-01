@@ -68,10 +68,11 @@ window.CONTENT = {
     placeholder: "Tu foto aquí",
     placeholderLabel: "Espacio reservado para una foto",
     photos: [
-      { src: "assets/photos/foto5.jpeg", caption: "El día que nos conocimos", text: "Ahí supe que eras alguien especial." },
-      { src: "assets/photos/foto2.jpeg", caption: "Esa risa tuya" },
-      { src: "assets/photos/foto3.jpeg", caption: "Un recuerdo bonito" },
-      { src: "assets/photos/foto4.jpeg", caption: "Y lo que venga..." }
+      { src: "assets/photos/foto5.jpeg", caption: "El día que nos conocimos", text: "Las fotocopias con las que comenzamos a hablar jeje." },
+      { src: "assets/photos/foto1.jpeg", caption: "Un recuerdo bonito", text: "Nos conocimos mejor y fui disfrutando de tu compañia 💖." },
+      { src: "assets/photos/foto4.jpeg", caption: "Nuestra Primera cafeteria", text: "Nos extrañamos y disfrutamos estar juntos." },
+      { src: "assets/photos/foto3.jpeg", caption: "Bromeando como siempre", text: "Recuerda que siempre te tendre asi mi amor jeje ♥." },
+      { src: "assets/photos/foto2.jpeg", caption: "Y lo que venga...", text: "Una vida contigo es lo que pido, Te amooo Cruzita ♥❤️." }
     ],
     button: "Continuar"
   },
