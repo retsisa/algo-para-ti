@@ -47,6 +47,12 @@
     cap.textContent = photo.caption || '';
 
     fig.append(frame, cap);
+    if (photo.text) {
+      const txt = document.createElement('p');
+      txt.className = 'polaroid__text';
+      txt.textContent = photo.text;
+      fig.appendChild(txt);
+    }
     li.appendChild(fig);
     return li;
   }
