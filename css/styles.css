@@ -368,6 +368,15 @@ button:focus-visible, input:focus-visible, .gallery:focus-visible {
 .is-playing > .ico-pause, .is-playing .ico-pause { display: block; }
 .player__bar { width: 100%; }
 .player__times { display: flex; justify-content: space-between; font: 600 .78rem var(--ff-ui); letter-spacing: .06em; opacity: .8; }
+.player__dl {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 20px;
+  border-radius: 999px; color: #fff; text-decoration: none; text-shadow: none;
+  font: 700 .85rem/1 var(--ff-ui); letter-spacing: .06em;
+  background: rgba(255, 255, 255, .14); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .4);
+  transition: transform .3s var(--ease), background .3s;
+}
+.player__dl svg { width: 18px; height: 18px; }
+.player__dl:hover { transform: translateY(-2px); background: rgba(255, 255, 255, .22); }
 .player__note { min-height: 1.3em; font: italic 500 1.05rem/1.3 var(--ff-serif); text-align: center; opacity: .9; }
 .player__note.is-error { color: #ffd1d1; }
 .player:not(.is-empty) .player__note:empty { display: none; }
