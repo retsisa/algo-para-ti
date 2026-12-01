@@ -130,6 +130,10 @@
             <input type="range" id="seek" min="0" max="1000" value="0" step="1" data-c-label="ui.seek">
             <div class="player__times"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
           </div>
+          <a class="player__dl" id="btnDownload" href="#" download hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg>
+            <span></span>
+          </a>
           <p class="player__note" id="musicNote" role="status"></p>
           <audio id="audio" preload="none"></audio>
         </div>
