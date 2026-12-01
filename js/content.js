@@ -87,7 +87,7 @@ window.CONTENT = {
     download: {
       enabled: true,
       label: "Descargar canción",
-      filename: "Para-ti.mp3"
+      filename: "Te amo y más ft. Para-ti.mp3"
     },
     placeholder: "Aquí sonará una canción muy especial",
     error: "No se pudo reproducir la canción",
