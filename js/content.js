@@ -83,6 +83,11 @@ window.CONTENT = {
     track: "Te amo y más",
     artist: "Diego Luna",
     src: "assets/music/te_amo.mp3",
+    download: {
+      enabled: true,
+      label: "Descargar canción",
+      filename: "Para-ti.mp3"
+    },
     placeholder: "Aquí sonará una canción muy especial",
     error: "No se pudo reproducir la canción",
     button: "Continuar"
