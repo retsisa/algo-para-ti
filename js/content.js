@@ -68,7 +68,7 @@ window.CONTENT = {
     placeholder: "Tu foto aquí",
     placeholderLabel: "Espacio reservado para una foto",
     photos: [
-      { src: "assets/photos/foto1.jpeg", caption: "El día que nos conocimos" },
+      { src: "assets/photos/foto5.jpeg", caption: "El día que nos conocimos", text: "Ahí supe que eras alguien especial." },
       { src: "assets/photos/foto2.jpeg", caption: "Esa risa tuya" },
       { src: "assets/photos/foto3.jpeg", caption: "Un recuerdo bonito" },
       { src: "assets/photos/foto4.jpeg", caption: "Y lo que venga..." }
