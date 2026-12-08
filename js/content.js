@@ -72,7 +72,7 @@ window.CONTENT = {
       { src: "assets/photos/foto1.jpeg", caption: "Un recuerdo bonito", text: "Nos conocimos mejor y fui disfrutando de tu compañia 💖." },
       { src: "assets/photos/foto4.jpeg", caption: "Nuestra Primera cafeteria", text: "Nos extrañamos y disfrutamos estar juntos Mi princesa." },
       { src: "assets/photos/foto3.jpeg", caption: "Bromeando como siempre ♥", text: "Recuerda que siempre te tendre asi mi amor jeje ♥." },
-      { src: "assets/photos/foto2.jpeg", caption: "Y lo que venga...", text: "Una vida junto a ti es lo que pido, Te amooo Mi Cruzita ♥❤️." }
+      { src: "assets/photos/foto2.jpeg", caption: "Y lo que venga...", text: "Una vida junto a ti es lo que pido, Te amooo Mi Cruzita ♥❤️." },
       { src: "assets/photos/foto6.jpeg", caption: "Nuestro primer panetón", text: "Nuestro primer logro el panetoncito"}
     ],
     button: "Continuar"
