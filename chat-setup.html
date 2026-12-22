@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://identitytoolkit.googleapis.com https://firestore.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Configurar chat privado</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Great+Vibes&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/chat-setup.css">
+</head>
+<body>
+  <main class="wrap">
+    <h1>Configurar el chat privado</h1>
+    <p class="lead">Esta página se usa <strong>una sola vez</strong>. Tu clave se procesa solo en tu navegador: no se envía ni se guarda en ningún sitio.
+      Después puedes borrar <code>chat-setup.html</code>, <code>js/chat-setup.js</code> y <code>css/chat-setup.css</code> del repositorio.</p>
+
+    <section class="card" id="s-config">
+      <h2><span class="n">0</span> Estado de la configuración</h2>
+      <ul id="cfgStatus" class="status"></ul>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">1</span> Elige la clave del chat</h2>
+      <p>Es la que usarán los dos para entrar. Frase larga y que solo ustedes entiendan (mínimo <b id="minLen">12</b> caracteres).
+        Ejemplo del estilo: <em>tres palabras + un recuerdo + un número</em>. <strong>No la escribas en ningún chat ni en el código.</strong></p>
+      <form id="f1" autocomplete="off">
+        <label>Clave <input id="p1" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200"></label>
+        <label>Repite la clave <input id="p2" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200"></label>
+        <div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <p id="strengthTxt" class="hint"></p>
+        <label class="chk"><input id="showp" type="checkbox"> Mostrar clave</label>
+        <button class="btn" id="go" type="submit">Calcular mis llaves</button>
+        <p id="e1" class="err" role="alert"></p>
+      </form>
+    </section>
+
+    <section class="card" id="s2" hidden>
+      <h2><span class="n">2</span> Crea la cuenta en Firebase</h2>
+      <p>Estos dos datos se derivan de tu clave. Son lo único que verá Firebase (no permiten recuperar tu clave).</p>
+      <div class="kv"><span>Correo</span><code id="vEmail"></code><button type="button" class="mini" data-copy="vEmail">Copiar</button></div>
+      <div class="kv"><span>Contraseña</span><code id="vPass"></code><button type="button" class="mini" data-copy="vPass">Copiar</button></div>
+      <p>Lo más fácil: pulsa el botón y la cuenta se crea sola (necesitas haber activado «Correo y contraseña» en Authentication).</p>
+      <button class="btn" id="signup" type="button">Crear cuenta automáticamente</button>
+      <p id="e2" class="msg" role="status"></p>
+    </section>
+
+    <section class="card" id="s3" hidden>
+      <h2><span class="n">3</span> Pega estas reglas en Firestore</h2>
+      <p>Firebase → Firestore Database → pestaña <b>Reglas</b> → borra todo, pega esto y pulsa <b>Publicar</b>.
+        Estas reglas hacen que <b>solo tu cuenta</b> pueda leer o escribir, y solo mensajes cifrados con el formato correcto.</p>
+      <textarea id="rules" readonly rows="16" spellcheck="false"></textarea>
+      <button type="button" class="mini big" data-copy="rules">Copiar reglas</button>
+    </section>
+
+    <section class="card" id="s4" hidden>
+      <h2><span class="n">4</span> Probar todo</h2>
+      <p>Inicia sesión, guarda un mensaje de prueba cifrado, lo lee, lo descifra y lo borra.</p>
+      <button class="btn" id="test" type="button">Probar todo</button>
+      <ol id="testLog" class="steps"></ol>
+    </section>
+  </main>
+
+  <script src="js/chat-config.js"></script>
+  <script src="js/chat-crypto.js"></script>
+  <script src="js/chat-api.js"></script>
+  <script src="js/chat-setup.js"></script>
+</body>
+</html>
