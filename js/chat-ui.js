@@ -144,7 +144,8 @@
   const mClear = el('button', null, { type: 'button', role: 'menuitem' }, T.clear);
   const mWho = el('button', null, { type: 'button', role: 'menuitem' }, T.switchMe);
   const mLock = el('button', null, { type: 'button', role: 'menuitem' }, T.lockNow);
-  menu.append(mWho, mClear, mLock);
+  //menu.append(mWho, mClear, mLock);
+   menu.append(mWho, mClear);
 
   /* vista: bloqueo */
   const vLock = el('form', 'chat-view chat-lock', { autocomplete: 'off', novalidate: '' });
