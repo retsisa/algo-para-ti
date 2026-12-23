@@ -271,8 +271,8 @@
   /* ---------- sincronización ---------- */
   async function sendEvent(obj) {
     const sealed = await C.seal(S.ctx.key, S.ctx.roomId, obj);
-    const exp = Date.now() + (cfg.messageDays || 30) * 86400000;
-    const r = await S.api.add(S.ctx.roomId, sealed, exp);
+    //const exp = Date.now() + (cfg.messageDays || 30) * 86400000;
+    const r = await S.api.add(S.ctx.roomId, sealed, null);
     S.seen.add(r.id);
     return r;
   }
