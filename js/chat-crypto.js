@@ -55,13 +55,19 @@
     const salt = enc.encode('algo-para-ti|kdf-v1|' + ((cfg && cfg.salt) || ''));
     const base = await subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveBits']);
     const master = await subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: ITERATIONS }, base, 256);
-    const hk = await subtle.importKey('raw', master, 'HKDF', false, ['deriveBits', 'deriveKey']);
-    const hkdf = (info) => ({ name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(32), info: enc.encode(info) });
+    /* HKDF-SHA256 (RFC 5869) hecho a mano con HMAC: así funciona también en navegadores sin HKDF nativo. */
+    const hmacKey = (raw) => subtle.importKey('raw', raw, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+    const prk = await hmacKey(await subtle.sign('HMAC', await hmacKey(new Uint8Array(32)), master));
+    const hkdf = async (info, bytes) => {
+      const i = enc.encode(info), msg = new Uint8Array(i.length + 1);
+      msg.set(i); msg[i.length] = 1; // un solo bloque (≤ 32 bytes)
+      return (await subtle.sign('HMAC', prk, msg)).slice(0, bytes);
+    };
 
-    const emailLocal = 'u' + toHex(await subtle.deriveBits(hkdf('algo-para-ti/email'), hk, 128));
-    const authPassword = toB64Url(await subtle.deriveBits(hkdf('algo-para-ti/auth'), hk, 256));
-    const roomId = toHex(await subtle.deriveBits(hkdf('algo-para-ti/room'), hk, 128));
-    const key = await subtle.deriveKey(hkdf('algo-para-ti/enc'), hk, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+    const emailLocal = 'u' + toHex(await hkdf('algo-para-ti/email', 16));
+    const authPassword = toB64Url(await hkdf('algo-para-ti/auth', 32));
+    const roomId = toHex(await hkdf('algo-para-ti/room', 16));
+    const key = await subtle.importKey('raw', await hkdf('algo-para-ti/enc', 32), { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
 
     return {
       email: emailLocal + '@' + ((cfg && cfg.emailDomain) || 'algo-para-ti.app'),
@@ -110,7 +116,8 @@
     if (len >= 12) score++;
     if (len >= 16) score++;
     if (len >= 22) score++;
-    const classes = [/[a-záéíóúñü]/, /[A-ZÁÉÍÓÚÑÜ]/, /\d/, /[^\p{L}\d\s]|_/u, /\s/].filter((r) => r.test(s)).length;
+    let sym; try { sym = new RegExp('[^\\p{L}\\d\\s]|_', 'u'); } catch (e) { sym = /[^a-zA-Z0-9\sáéíóúñüÁÉÍÓÚÑÜ]|_/; }
+    const classes = [/[a-záéíóúñü]/, /[A-ZÁÉÍÓÚÑÜ]/, /\d/, sym, /\s/].filter((r) => r.test(s)).length;
     if (classes >= 3 && uniq >= 10) score++;
     if (uniq < 7) score = Math.min(score, 1);
     return Math.min(score, 4);

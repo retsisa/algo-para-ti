@@ -9,6 +9,7 @@
   if (!cfg.firebase || !cfg.firebase.apiKey || !cfg.firebase.projectId) return; // sin configurar: no aparece
   if (!window.isSecureContext || !window.crypto || !window.crypto.subtle) return; // exige HTTPS
 
+  if (!window.ChatCrypto || !window.ChatAPI || !window.ChatCall) return; // faltan archivos: chat-compat.js lo avisará
   const C = window.ChatCrypto;
   const { Api, ChatError, tsMs } = window.ChatAPI;
 
@@ -144,8 +145,7 @@
   const mClear = el('button', null, { type: 'button', role: 'menuitem' }, T.clear);
   const mWho = el('button', null, { type: 'button', role: 'menuitem' }, T.switchMe);
   const mLock = el('button', null, { type: 'button', role: 'menuitem' }, T.lockNow);
-  //menu.append(mWho, mClear, mLock);
-   menu.append(mWho, mClear);
+  menu.append(mWho, mClear); // para volver a mostrar «Bloquear ahora», añade mLock aquí
 
   /* vista: bloqueo */
   const vLock = el('form', 'chat-view chat-lock', { autocomplete: 'off', novalidate: '' });

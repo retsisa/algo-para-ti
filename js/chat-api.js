@@ -65,6 +65,7 @@
     constructor(cfg) {
       this.key = cfg.firebase.apiKey;
       this.pid = cfg.firebase.projectId;
+      this.dbid = cfg.firebase.databaseId || '(default)';
       this.ep = cfg.endpoints;
       this.token = null;
       this.expires = 0;
@@ -72,7 +73,7 @@
     }
 
     get db() {
-      return 'projects/' + this.pid + '/databases/(default)/documents';
+      return 'projects/' + this.pid + '/databases/' + this.dbid + '/documents';
     }
 
     async _fetch(url, init) {
