@@ -183,7 +183,7 @@
   const sendBtn = btn('chat-composer__send', T.send, 'send', 20); sendBtn.type = 'submit';
   const emoBtn = el('button', 'chat-composer__emo', { type: 'button', 'aria-label': 'Emojis', title: 'Emojis', 'aria-expanded': 'false' }, '🙂');
   const emoBox = el('div', 'chat-emoji', { hidden: '', role: 'group', 'aria-label': 'Emojis' });
-  Array.from(('❤️ 🩷 💜 💕 💖 💗 💞 💘 💝 😍 🥰 😘 😚 😊 🙂 😉 😁 😄 😂 🤣 🥹 🥺 😭 😢 😅 😌 😴 🤗 🤭 😏 😳 😇 🤩 🥳 😎 🤔 🙄 😋 😜 😝 😔 😞 😩 😤 😡 🙈 🙉 💋 🌹 🌸 🌷 🌺 💐 ✨ ⭐ 🌙 ☀️ 🌈 🔥 🎶 🎵 🍫 🍰 🍓 🍒 ☕ 🧸 🎁 💌 💍 🫶 🤍 👏 🙏 👍 👋 🤝 🫂 💪 🎉 🐶 🐱 🦋 🌻').split(' ')).forEach((em) => {
+    Array.from(('❤️ 🩷 💜 💕 💖 💗 💞 💘 💝 😍 🥰 😘 😚 😊 🙂 😉 😁 😄 😂 🤣 🥹 🥺 😭 😢 😅 😌 😴 🤗 🤭 😏 😳 😇 🤩 🥳 😎 🤔 🙄 😋 😜 😝 😔 😞 😩 😤 😡 🙈 🙉 💋 🌹 🌸 🌷 🌺 💐 ✨ ⭐ 🌙 ☀️ 🌈 🔥 🎶 🎵 🍫 🍰 🍓 🍒 ☕ 🧸 🎁 💌 💍 🫶 🤍 👏 🙏 👍 👋 🤝 🫂 💪 🎉 🐶 🐱 🦋 🌻😻').split(' ')).forEach((em) => {
     const b = el('button', null, { type: 'button', 'aria-label': em }, em);
     emoBox.appendChild(b);
   });
