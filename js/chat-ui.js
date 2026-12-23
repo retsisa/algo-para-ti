@@ -146,6 +146,7 @@
   const mWho = el('button', null, { type: 'button', role: 'menuitem' }, T.switchMe);
   const mLock = el('button', null, { type: 'button', role: 'menuitem' }, T.lockNow);
   menu.append(mWho, mClear); // para volver a mostrar «Bloquear ahora», añade mLock aquí
+  //menu.append(mWho, mClear, mLock);
 
   /* vista: bloqueo */
   const vLock = el('form', 'chat-view chat-lock', { autocomplete: 'off', novalidate: '' });
