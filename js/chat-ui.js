@@ -144,8 +144,7 @@
   const mClear = el('button', null, { type: 'button', role: 'menuitem' }, T.clear);
   const mWho = el('button', null, { type: 'button', role: 'menuitem' }, T.switchMe);
   const mLock = el('button', null, { type: 'button', role: 'menuitem' }, T.lockNow);
-  //menu.append(mWho, mClear, mLock);
-   menu.append(mWho, mClear);
+  menu.append(mWho, mClear, mLock);
 
   /* vista: bloqueo */
   const vLock = el('form', 'chat-view chat-lock', { autocomplete: 'off', novalidate: '' });
@@ -180,8 +179,14 @@
     autocomplete: 'off', autocapitalize: 'sentences', spellcheck: 'true', enterkeyhint: 'send'
   });
   const sendBtn = btn('chat-composer__send', T.send, 'send', 20); sendBtn.type = 'submit';
-  comp.append(ta, sendBtn);
-  vChat.append(log, toast, comp);
+  const emoBtn = el('button', 'chat-composer__emo', { type: 'button', 'aria-label': 'Emojis', title: 'Emojis', 'aria-expanded': 'false' }, '🙂');
+  const emoBox = el('div', 'chat-emoji', { hidden: '', role: 'group', 'aria-label': 'Emojis' });
+  Array.from(('❤️ 🩷 💜 💕 💖 💗 💞 💘 💝 😍 🥰 😘 😚 😊 🙂 😉 😁 😄 😂 🤣 🥹 🥺 😭 😢 😅 😌 😴 🤗 🤭 😏 😳 😇 🤩 🥳 😎 🤔 🙄 😋 😜 😝 😔 😞 😩 😤 😡 🙈 🙉 💋 🌹 🌸 🌷 🌺 💐 ✨ ⭐ 🌙 ☀️ 🌈 🔥 🎶 🎵 🍫 🍰 🍓 🍒 ☕ 🧸 🎁 💌 💍 🫶 🤍 👏 🙏 👍 👋 🤝 🫂 💪 🎉 🐶 🐱 🦋 🌻').split(' ')).forEach((em) => {
+    const b = el('button', null, { type: 'button', 'aria-label': em }, em);
+    emoBox.appendChild(b);
+  });
+  comp.append(emoBtn, ta, sendBtn);
+  vChat.append(log, toast, emoBox, comp);
 
   panel.append(head, menu, vLock, vWho, vChat);
 
@@ -544,7 +549,7 @@
   /* ---------- eventos ---------- */
   fab.addEventListener('click', () => (S.open ? closePanel() : openPanel()));
   closeBtn.addEventListener('click', closePanel);
-  panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (!menu.hidden) menu.hidden = true; else closePanel(); } touch(); });
+  panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (!emoBox.hidden) emoToggle(false); else if (!menu.hidden) menu.hidden = true; else closePanel(); } touch(); });
   ['pointerdown', 'keydown', 'input'].forEach((ev) => panel.addEventListener(ev, touch, { passive: true }));
 
   eyeBtn.addEventListener('click', () => {
@@ -608,6 +613,22 @@
     }
   });
 
+  function emoToggle(show) {
+    emoBox.hidden = show === undefined ? !emoBox.hidden : !show;
+    emoBtn.setAttribute('aria-expanded', String(!emoBox.hidden));
+  }
+  emoBtn.addEventListener('click', () => emoToggle());
+  emoBox.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const em = b.textContent, a = ta.selectionStart == null ? ta.value.length : ta.selectionStart, z = ta.selectionEnd == null ? a : ta.selectionEnd;
+    const max = cfg.maxChars || 1000;
+    if (ta.value.length - (z - a) + em.length > max) return;
+    ta.value = ta.value.slice(0, a) + em + ta.value.slice(z);
+    ta.selectionStart = ta.selectionEnd = a + em.length;
+    autoGrow(); if (!coarse) ta.focus();
+  });
+  document.addEventListener('pointerdown', (e) => { if (!emoBox.hidden && !emoBox.contains(e.target) && !emoBtn.contains(e.target)) emoToggle(false); });
+  comp.addEventListener('submit', () => emoToggle(false));
   callBtn.addEventListener('click', startCall);
   cAccept.addEventListener('click', acceptCall);
   cDecline.addEventListener('click', declineCall);
